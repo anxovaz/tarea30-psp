@@ -8,7 +8,7 @@
 
 - PSP
 
-## Serividor
+## Servidor
 
 El servidor guarda los récords (tanto el nombre del usuario como los intentos) y crea un hilo por cada cliente:
 
