@@ -130,6 +130,10 @@ Partida completa con 3 jugadores:
 
 https://github.com/user-attachments/assets/5958764b-4eaa-4414-a4aa-8bd15c260df5
 
+Si uno sale con `Ctrl+C` no se muestra ninguna excepción:
+
+![ctrlC](./video/ctrlC.png)
+
 ## Bibliografía y uso de IA
 
 - Oracle - AtomicInteger
