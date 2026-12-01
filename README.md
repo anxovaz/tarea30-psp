@@ -128,7 +128,7 @@ Es una clase que extiende de `Thread` con su método `run` que comprueba que el 
 
 Partida completa con 3 jugadores:
 
-![partida](./video/partida.gif)
+![partida](./video/partida.mp4)
 
 ## Bibliografía y uso de IA
 
