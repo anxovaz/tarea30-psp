@@ -166,7 +166,8 @@ public void run(){
 
 Partida completa con 3 jugadores:
 
-https://github.com/user-attachments/assets/5958764b-4eaa-4414-a4aa-8bd15c260df5
+[Videocaptura de pantalla_20261203_143731.webm](https://github.com/user-attachments/assets/28f82aa4-cad8-4a70-97b4-590b3b95b6fb)
+
 
 Si uno sale con `Ctrl+C` no se muestra ninguna excepción:
 
