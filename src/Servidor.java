@@ -8,8 +8,32 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class Servidor {
     private static final int PUERTO = 6666;
-    public static int record = -1; //se inicializa a -1 para detectar si había record previo
-    public static String nombreRecord = ""; //nombre de la persona que vatió el récord
+    private static int record = -1; //se inicializa a -1 para detectar si había record previo
+    private static String nombreRecord = ""; //nombre de la persona que vatió el récord
+
+    /**
+     * Establece el récord si alguien lo rompe
+     */
+    synchronized public static void setRecord(int r, String nombre){
+        if(record == -1){
+            record = r;
+            nombreRecord = nombre;
+        }else{
+            if(r<record){
+                record = r;
+                nombreRecord = nombre;
+            }
+        }
+
+    }
+
+    public static int getRecord(){
+        return record;
+    }
+    public static String getNombreRecord(){
+        return nombreRecord;
+    }
+
     public static void main(String[] args){
         AtomicInteger conectados = new AtomicInteger(0);
         try (ServerSocket socketServidor = new ServerSocket(PUERTO)) {

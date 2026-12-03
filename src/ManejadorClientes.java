@@ -35,23 +35,30 @@ public class ManejadorClientes extends Thread {
         int intentos = 1;
         String nombreUsuario = "";
         boolean validado = false; //se cambia si el usuario escribe un primer HOLA
+        boolean mostrarUnaVez = true;
 
         try (Socket s = clienteSocket;
              BufferedReader entrada = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
              PrintWriter salida = new PrintWriter(new OutputStreamWriter(s.getOutputStream(), StandardCharsets.UTF_8), true)) {
 
-            salida.println("Intenta adivinar el número (1-100):");
             while(true) {
+                if(validado && mostrarUnaVez) { //este mensaje se muestra sólo 1 vez y cuando el usuario ya se ha validado
+                    salida.println("Intenta adivinar el número (1-100):");
+                    mostrarUnaVez = false;
+                }
 
                 //Despedida
                 entradaUsr = entrada.readLine();
-                if(entradaUsr.toLowerCase().compareTo("adios") == 0){
-                    salida.println("OK, hasta luego");
+                if (entradaUsr == null){ //si el usaurio se desconecta con Ctrl C la entrada es null
+                    break;
+                }
+                if (entradaUsr.toLowerCase().compareTo("adios") == 0) {
+                    salida.println("OK Hasta luego");
                     break;
                 }
 
                 //Mensaje inicial Hola Anxo
-                if(!validado) { //si no está validado
+                if (!validado) { //si no está validado
                     if (entradaUsr.toLowerCase().startsWith("hola ")) {
                         String[] split = entradaUsr.split(" ");
                         if (split.length != 2) {
@@ -62,20 +69,22 @@ public class ManejadorClientes extends Thread {
                             salida.println("OK Hola, " + nombreUsuario);
                             validado = true;
                             continue;
+
                         }
-                    }else{
+                    } else {
                         salida.println("ERR Identifícate con HOLA tuNombre");
                         continue;
                     }
                 }
 
+
                 //si el usuario quiere consultar el record
                 if(entradaUsr.toLowerCase().compareTo("record") == 0){
-                    if(Servidor.record == -1){
+                    if(Servidor.getRecord() == -1){
                         salida.println("OK Todavía no hay récord");
                         continue;
                     }
-                    salida.println("OK, Récord: " + Servidor.record + " intentos (" + Servidor.nombreRecord + ")");
+                    salida.println("OK Récord: " + Servidor.getRecord() + " intentos (" + Servidor.getNombreRecord() + ")");
                     continue;
                 }
 
@@ -87,15 +96,7 @@ public class ManejadorClientes extends Thread {
                         salida.println("MENOR");
                     } else {
                         salida.println("ACIERTO en " + intentos + " intentos");
-                        if(Servidor.record == -1){ //si no había record previo
-                            Servidor.record = intentos;
-                            Servidor.nombreRecord = nombreUsuario;
-                        }else{ //si había record previo
-                            if(intentos < Servidor.record){
-                                Servidor.record = intentos;
-                                Servidor.nombreRecord = nombreUsuario;
-                            }
-                        }
+                        Servidor.setRecord(intentos,nombreUsuario); //establece el record sólo si lo ha vatido
                         break;
                     }
                     intentos++;
